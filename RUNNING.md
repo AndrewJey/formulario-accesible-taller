@@ -12,18 +12,18 @@ Aplicación estática (HTML5 + CSS + JavaScript nativo) sin dependencias de comp
    y abre `http://127.0.0.1:8000`.
 3. Sitio público en GitHub Pages: https://andrewjey.github.io/formulario-accesible-taller/
 
-## Verificación automatizada (2026-11-19)
+## Verificación automatizada
 
 Con Node 22+:
 ```powershell
 node --test tests/form.test.mjs
 ```
 
-Las pruebas verifican estructura semántica WCAG 2.2 (enlace de salto, `h1`, `<main>`, etiquetas asociadas a cada control, región `role="alert"` de resumen de errores, `aria-live="polite"`, alternancia accesible de tema claro/oscuro con `aria-pressed` y persistencia sin FOUC, además de sintaxis válida de `script.js` y presencia del script de Google Forms).
+Las pruebas verifican estructura semántica WCAG 2.2 (enlace de salto, `h1`, `<main>`, etiquetas asociadas a cada control sin depender de `placeholder`, integridad de IDs `aria-describedby`/`aria-labelledby` y jerarquía de encabezados), contraste WCAG en modo claro y oscuro, comportamiento real de `script.js` (alternancia de tema con `aria-pressed`, `localStorage` y `prefers-color-scheme`, manejo seguro sin región viva en DOM, validación de campos obligatorios y formatos, gestión de foco, confirmación con folio y reinicio) y ejecución simulada de `google-forms/crear_formulario_google.gs` con sus expresiones regulares.
 
 <!-- improvements-20261119:start -->
-## Mejoras y verificación funcional (2026-11-19)
+## Mejoras y verificación funcional
 
-- **Mejoras aplicadas:** Incorporación de documentación operativa (`RUNNING.md`), `.gitignore` y suite automatizada de verificación de accesibilidad WCAG 2.2 y sintaxis (`tests/form.test.mjs`).
-- **Pruebas ejecutadas:** `node --test tests/form.test.mjs` (4/4 pruebas aprobadas: landmarks WCAG 2.2, etiquetas por control, modo oscuro/contraste y validación de scripts).
+- **2026-11-19:** Incorporación de documentación operativa (`RUNNING.md`), `.gitignore` y suite inicial (`tests/form.test.mjs`).
+- **2026-12-05:** Ampliación de `tests/form.test.mjs` (9/9 pruebas aprobadas: accesibilidad, contraste WCAG claro/oscuro, flujo completo de validación/confirmación/tema y simulación del script de Google Forms) y resguardo ante nodo `#anuncio-estado` ausente en `script.js`.
 <!-- improvements-20261119:end -->

@@ -129,6 +129,9 @@
    * @param {string} mensaje
    */
   function anunciarEstado(mensaje) {
+    if (!anuncioEstado) {
+      return;
+    }
     anuncioEstado.textContent = '';
     window.setTimeout(() => {
       anuncioEstado.textContent = mensaje;
